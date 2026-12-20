@@ -4,9 +4,6 @@ target/
 *.jar
 *.war
 *.ear
-.mvn/timing.properties
-!**/src/main/**/target/
-!**/src/test/**/target/
 
 # IDE & editor files
 .idea/
@@ -29,7 +26,7 @@ application-prod.properties
 *.log
 logs/
 
-# Operating system files
+# OS files
 Thumbs.db
 desktop.ini
 .DS_Store
