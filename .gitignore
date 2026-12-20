@@ -1,0 +1,35 @@
+# Compiled Java & Maven build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/timing.properties
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDE & editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+
+# Environment variables, local overrides & secrets
+.env
+.env.*
+*.env
+application-local.properties
+application-prod.properties
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
