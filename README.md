@@ -89,5 +89,5 @@ Import `postman/CoffeeShop_API.postman_collection.json` into Postman. Collection
 ## 13. Author Information
 - **Course:** Final Backend Course Project
 - **Author:** *Add your name*
-- **GitHub:** *Add repository URL*
+- **GitHub:** https://github.com/Sin-Tonghout/Noir_Cafe
 '@
