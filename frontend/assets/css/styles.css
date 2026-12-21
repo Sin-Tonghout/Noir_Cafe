@@ -594,3 +594,123 @@ main {
     justify-content: center;
     flex-shrink: 0;
 }
+/* Day 20: Admin Dashboard & CRUD Layout */
+.cn-admin-shell {
+    min-height: 100vh;
+    display: flex;
+    background-color: var(--cn-bg);
+}
+
+.cn-sidebar {
+    width: 260px;
+    background-color: var(--cn-espresso);
+    color: var(--cn-cream);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.25rem;
+}
+
+.cn-sidebar .nav-link {
+    color: #D5C7B8;
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+    font-weight: 500;
+    font-size: 0.93rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.cn-sidebar .nav-link:hover {
+    background-color: rgba(245, 235, 221, 0.08);
+    color: #FFFFFF;
+}
+
+.cn-sidebar .nav-link.active {
+    background-color: var(--cn-coffee);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.cn-admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cn-admin-topbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--cn-border);
+    padding: 1rem 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.cn-admin-content {
+    padding: 1.75rem;
+    flex: 1;
+}
+
+.cn-stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cn-border);
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--cn-card-shadow);
+    height: 100%;
+}
+
+.cn-stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cn-muted);
+}
+
+.cn-stat-value {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--cn-espresso);
+    margin-top: 0.25rem;
+}
+
+.cn-table thead th {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cn-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--cn-border);
+    background-color: #FAF6F0;
+    white-space: nowrap;
+}
+
+.cn-table tbody td {
+    vertical-align: middle;
+    border-bottom: 1px solid var(--cn-border);
+    font-size: 0.92rem;
+}
+
+@media (max-width: 991.98px) {
+    .cn-admin-shell {
+        flex-direction: column;
+    }
+    .cn-sidebar {
+        width: 100%;
+        padding: 1rem 1.25rem;
+    }
+    .cn-sidebar nav {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+    .cn-admin-content {
+        padding: 1.25rem;
+    }
+}

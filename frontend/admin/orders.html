@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders — Café Noir Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <div class="cn-admin-shell">
+        <aside class="cn-sidebar">
+            <a href="../index.html" class="brand-logo brand-logo--dark mb-4" aria-label="Café Noir home">
+                <span class="brand-name">Café Noir<span class="brand-dot">.</span></span>
+                <span class="brand-tagline">COFFEE · CRAFT · CULTURE</span>
+            </a>
+            <nav class="nav flex-column flex-grow-1">
+                <a class="nav-link" href="dashboard.html">Dashboard</a>
+                <a class="nav-link active" href="orders.html">Orders</a>
+                <a class="nav-link" href="products.html">Products</a>
+                <a class="nav-link" href="categories.html">Categories</a>
+                <a class="nav-link" href="customers.html">Customers</a>
+            </nav>
+            <div class="pt-3 border-top border-secondary border-opacity-25 mt-3">
+                <a href="../index.html" class="nav-link">View Storefront</a>
+                <a href="../login.html" class="nav-link text-warning" id="admin-logout-btn">Log Out</a>
+            </div>
+        </aside>
+
+        <div class="cn-admin-main">
+            <header class="cn-admin-topbar">
+                <div>
+                    <h1 class="h4 mb-0">Orders</h1>
+                    <div class="small text-muted">Review customer orders and advance status</div>
+                </div>
+                <select id="order-filter" class="form-select cn-input" style="max-width: 210px;">
+                    <option value="ALL">All Statuses</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="CONFIRMED">CONFIRMED</option>
+                    <option value="PREPARING">PREPARING</option>
+                    <option value="READY">READY</option>
+                    <option value="COMPLETED">COMPLETED</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                </select>
+            </header>
+
+            <main class="cn-admin-content">
+                <div class="cn-preview-banner mb-4">
+                    Preview mode — Day 21 connects live <code>GET /api/orders</code> and <code>PUT /api/orders/{id}/status</code>.
+                </div>
+                <div id="orders-admin-alert" class="alert d-none small py-2 mb-3" role="alert"></div>
+
+                <div class="cn-card p-4">
+                    <div class="table-responsive">
+                        <table class="table cn-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Update Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const allowedNext = {
+                PENDING: ["CONFIRMED", "CANCELLED"],
+                CONFIRMED: ["PREPARING", "CANCELLED"],
+                PREPARING: ["READY"],
+                READY: ["COMPLETED"],
+                COMPLETED: [],
+                CANCELLED: []
+            };
+            let orders = [
+                { id: 3, customerName: "John Doe", customerEmail: "customer@gmail.com", summary: "1 × Caramel Iced Latte", totalAmount: 4.00, status: "PENDING" },
+                { id: 2, customerName: "John Doe", customerEmail: "customer@gmail.com", summary: "3 × Caramel Iced Latte", totalAmount: 12.00, status: "COMPLETED" },
+                { id: 1, customerName: "John Doe", customerEmail: "customer@gmail.com", summary: "2 × Caramel Iced Latte", totalAmount: 8.00, status: "CANCELLED" }
+            ];
+            const tbody = document.getElementById("admin-orders-tbody");
+            const filter = document.getElementById("order-filter");
+            const alertBox = document.getElementById("orders-admin-alert");
+
+            function render() {
+                const selected = filter.value;
+                tbody.innerHTML = "";
+                orders
+                    .filter((o) => selected === "ALL" || o.status === selected)
+                    .forEach((o) => {
+                        const nextOpts = allowedNext[o.status] || [];
+                        const tr = document.createElement("tr");
+                        let actionHtml = `<span class="small text-muted">Final</span>`;
+                        if (nextOpts.length > 0) {
+                            const opts = nextOpts.map((s) => `<option value="${s}">${s}</option>`).join("");
+                            actionHtml = `
+                                <div class="d-inline-flex gap-2 align-items-center">
+                                    <select class="form-select form-select-sm cn-form-control py-1" style="width:auto;" data-select="${o.id}">${opts}</select>
+                                    <button type="button" class="btn btn-cn-primary btn-sm py-1 px-3" data-apply="${o.id}">Update</button>
+                                </div>`;
+                        }
+                        tr.innerHTML = `
+                            <td class="fw-semibold">#${o.id}</td>
+                            <td>${o.customerName}<div class="small text-muted">${o.customerEmail}</div></td>
+                            <td>${o.summary}</td>
+                            <td class="fw-semibold">$${o.totalAmount.toFixed(2)}</td>
+                            <td><span class="cn-status-badge cn-status-${o.status.toLowerCase()}">${o.status}</span></td>
+                            <td class="text-end">${actionHtml}</td>`;
+                        tbody.appendChild(tr);
+                    });
+
+                tbody.querySelectorAll("[data-apply]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const id = Number(btn.dataset.apply);
+                        const sel = tbody.querySelector(`[data-select="${id}"]`);
+                        const target = orders.find((x) => x.id === id);
+                        if (!target || !sel) return;
+                        const prev = target.status;
+                        target.status = sel.value;
+                        alertBox.className = "alert alert-success small py-2 mb-3";
+                        alertBox.textContent = `Order #${id} updated ${prev} → ${target.status} (preview).`;
+                        render();
+                    });
+                });
+            }
+
+            filter.addEventListener("change", render);
+            render();
+        })();
+    </script>
+</body>
+</html>
