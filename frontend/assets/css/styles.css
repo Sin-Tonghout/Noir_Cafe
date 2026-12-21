@@ -443,3 +443,154 @@ main {
 .cn-footer-divider {
     border-color: rgba(245, 235, 221, 0.14);
 }
+/* Day 19: Customer Auth, Cart, Orders & Profile */
+.cn-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cn-border);
+    border-radius: 18px;
+    box-shadow: var(--cn-card-shadow);
+}
+
+.cn-auth-card {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.cn-form-control {
+    border: 1px solid var(--cn-border);
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+    background-color: #FFFFFF;
+    color: var(--cn-text);
+}
+
+.cn-form-control:focus {
+    border-color: var(--cn-caramel);
+    box-shadow: 0 0 0 0.2rem rgba(198, 139, 89, 0.2);
+}
+
+.cn-form-control[readonly],
+.cn-form-control:disabled {
+    background-color: #F7F1E8;
+    color: var(--cn-muted);
+}
+
+.cn-preview-banner {
+    background-color: var(--cn-cream);
+    border: 1px solid var(--cn-border);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+    color: var(--cn-coffee-dark);
+}
+
+/* Cart Items */
+.cn-cart-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--cn-border);
+}
+
+.cn-cart-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0.25rem;
+}
+
+.cn-cart-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #3D2B22 0%, #6F4E37 65%, #C68B59 125%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #FFFDF8;
+}
+
+.cn-cart-thumb--cold {
+    background: linear-gradient(135deg, #211A17 0%, #5A4131 58%, #A47B5B 125%);
+}
+
+.cn-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0;
+    font-size: 0.95rem;
+}
+
+/* Order Status Badges */
+.cn-status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.cn-status-pending {
+    background-color: #FFF3CD;
+    color: #856404;
+}
+
+.cn-status-confirmed {
+    background-color: #E3EEFF;
+    color: #1D4ED8;
+}
+
+.cn-status-preparing {
+    background-color: #FDEBD0;
+    color: #9C4221;
+}
+
+.cn-status-ready {
+    background-color: #E6F4EA;
+    color: #1E6B3B;
+}
+
+.cn-status-completed {
+    background-color: #D4EDDA;
+    color: #155724;
+}
+
+.cn-status-cancelled {
+    background-color: #F8D7DA;
+    color: #842029;
+}
+
+/* Danger Outline Button */
+.btn-cn-danger-outline {
+    background-color: transparent;
+    border: 1px solid #C0564B;
+    color: #A93E33;
+    font-weight: 500;
+    border-radius: 999px;
+    padding: 0.42rem 1.05rem;
+    transition: all 0.2s ease;
+}
+
+.btn-cn-danger-outline:hover {
+    background-color: #A93E33;
+    color: #FFFFFF;
+}
+
+/* Profile Avatar */
+.cn-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3D2B22 0%, #6F4E37 70%, #C68B59 130%);
+    color: var(--cn-cream);
+    font-family: Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}

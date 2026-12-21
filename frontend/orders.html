@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders — Café Noir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg cn-navbar sticky-top py-3">
+        <div class="container">
+            <a href="index.html" class="brand-logo" aria-label="Café Noir home">
+                <span class="brand-name">Café Noir<span class="brand-dot">.</span></span>
+                <span class="brand-tagline">COFFEE · CRAFT · CULTURE</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="orders.html">My Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="cart.html" class="btn btn-cn-outline btn-sm">Cart (<span id="nav-cart-count">0</span>)</a>
+                    <a href="login.html" class="btn btn-cn-primary btn-sm">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="cn-page-header">
+        <div class="container">
+            <span class="cn-eyebrow">Order History</span>
+            <h1 class="mt-1 mb-2">My Orders</h1>
+            <p class="text-muted mb-0">Track order progress from Pending to Completed. Pending orders can be cancelled before preparation.</p>
+        </div>
+    </header>
+
+    <main class="cn-section">
+        <div class="container">
+            <div class="cn-preview-banner mb-4">
+                Preview mode — showing sample order records. Day 21 connects <code>GET /api/orders/my-orders</code> and <code>PUT /api/orders/{id}/cancel</code>.
+            </div>
+
+            <div id="orders-alert" class="alert d-none small py-2 mb-4" role="alert"></div>
+
+            <div id="orders-loading" class="text-center py-5 d-none">
+                <div class="spinner-border text-secondary" role="status"></div>
+                <p class="text-muted small mt-2 mb-0">Loading your orders...</p>
+            </div>
+
+            <div class="d-grid gap-4" id="orders-list"></div>
+
+            <div id="orders-empty" class="cn-card p-5 text-center d-none">
+                <h2 class="h5">No orders yet</h2>
+                <p class="text-muted small mb-3">Once you place your first order, it will appear here with live status updates.</p>
+                <a href="menu.html" class="btn btn-cn-primary btn-sm">Order Your First Coffee</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="cn-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a href="index.html" class="brand-logo brand-logo--dark mb-3" aria-label="Café Noir home">
+                        <span class="brand-name">Café Noir<span class="brand-dot">.</span></span>
+                        <span class="brand-tagline">COFFEE · CRAFT · CULTURE</span>
+                    </a>
+                    <p class="small mb-0">Minimalist coffee craft. Order online for smooth counter pickup and cash payment.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h6 class="text-white mb-3">Customer</h6>
+                    <ul class="list-unstyled d-grid gap-2 mb-0">
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="orders.html">My Orders</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="text-white mb-3">Account & Admin</h6>
+                    <ul class="list-unstyled d-grid gap-2 mb-0">
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="admin/dashboard.html">Admin Dashboard</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="cn-footer-divider my-4">
+            <div class="d-flex flex-wrap justify-content-between small">
+                <span>© 2026 Café Noir. All rights reserved.</span>
+                <span>Open daily · Pay with cash at pickup</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Preview-only orders list until Day 21 connects live backend APIs -->
+    <script>
+        (function () {
+            const previewOrders = [
+                {
+                    id: 3,
+                    status: "PENDING",
+                    paymentMethod: "CASH",
+                    createdAt: "2026-12-21 18:35",
+                    totalAmount: 7.00,
+                    items: [
+                        { productName: "Caramel Iced Latte", quantity: 1, unitPrice: 4.00, subtotal: 4.00 },
+                        { productName: "Classic Americano", quantity: 1, unitPrice: 3.00, subtotal: 3.00 }
+                    ]
+                },
+                {
+                    id: 2,
+                    status: "COMPLETED",
+                    paymentMethod: "CASH",
+                    createdAt: "2026-12-21 18:24",
+                    totalAmount: 12.00,
+                    items: [
+                        { productName: "Caramel Iced Latte", quantity: 3, unitPrice: 4.00, subtotal: 12.00 }
+                    ]
+                },
+                {
+                    id: 1,
+                    status: "CANCELLED",
+                    paymentMethod: "CASH",
+                    createdAt: "2026-12-21 18:24",
+                    totalAmount: 8.00,
+                    items: [
+                        { productName: "Caramel Iced Latte", quantity: 2, unitPrice: 4.00, subtotal: 8.00 }
+                    ]
+                }
+            ];
+
+            const listEl = document.getElementById("orders-list");
+            const emptyEl = document.getElementById("orders-empty");
+            const alertBox = document.getElementById("orders-alert");
+
+            function statusClass(status) {
+                return "cn-status-badge cn-status-" + status.toLowerCase();
+            }
+
+            function renderOrders() {
+                listEl.innerHTML = "";
+                if (previewOrders.length === 0) {
+                    emptyEl.classList.remove("d-none");
+                    return;
+                }
+                emptyEl.classList.add("d-none");
+
+                previewOrders.forEach((order) => {
+                    const card = document.createElement("article");
+                    card.className = "cn-card p-4";
+
+                    const header = document.createElement("div");
+                    header.className = "d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 border-bottom";
+
+                    const titleWrap = document.createElement("div");
+                    const title = document.createElement("h2");
+                    title.className = "h5 mb-1";
+                    title.textContent = `Order #${order.id}`;
+                    const dateMeta = document.createElement("div");
+                    dateMeta.className = "small text-muted";
+                    dateMeta.textContent = `${order.createdAt} · Payment: ${order.paymentMethod}`;
+                    titleWrap.appendChild(title);
+                    titleWrap.appendChild(dateMeta);
+
+                    const badge = document.createElement("span");
+                    badge.className = statusClass(order.status);
+                    badge.textContent = order.status;
+
+                    header.appendChild(titleWrap);
+                    header.appendChild(badge);
+                    card.appendChild(header);
+
+                    const body = document.createElement("div");
+                    body.className = "py-3";
+                    order.items.forEach((item) => {
+                        const line = document.createElement("div");
+                        line.className = "d-flex justify-content-between small py-1";
+                        const name = document.createElement("span");
+                        name.textContent = `${item.quantity} × ${item.productName} ($${item.unitPrice.toFixed(2)})`;
+                        const sub = document.createElement("span");
+                        sub.className = "fw-semibold";
+                        sub.textContent = `$${item.subtotal.toFixed(2)}`;
+                        line.appendChild(name);
+                        line.appendChild(sub);
+                        body.appendChild(line);
+                    });
+                    card.appendChild(body);
+
+                    const footer = document.createElement("div");
+                    footer.className = "d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top";
+
+                    const totalWrap = document.createElement("div");
+                    totalWrap.innerHTML = `<span class="small text-muted me-2">Total</span><span class="cn-price">$${order.totalAmount.toFixed(2)}</span>`;
+                    footer.appendChild(totalWrap);
+
+                    if (order.status === "PENDING") {
+                        const cancelBtn = document.createElement("button");
+                        cancelBtn.type = "button";
+                        cancelBtn.className = "btn btn-cn-danger-outline btn-sm";
+                        cancelBtn.textContent = "Cancel Order";
+                        cancelBtn.addEventListener("click", () => {
+                            order.status = "CANCELLED";
+                            alertBox.className = "alert alert-warning small py-2 mb-4";
+                            alertBox.textContent = `Order #${order.id} marked CANCELLED in preview (live PUT /api/orders/${order.id}/cancel connects on Day 21).`;
+                            renderOrders();
+                        });
+                        footer.appendChild(cancelBtn);
+                    }
+
+                    card.appendChild(footer);
+                    listEl.appendChild(card);
+                });
+            }
+
+            renderOrders();
+        })();
+    </script>
+</body>
+</html>
