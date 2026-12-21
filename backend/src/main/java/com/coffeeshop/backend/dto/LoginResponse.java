@@ -12,7 +12,6 @@ import lombok.NoArgsConstructor;
 public class LoginResponse {
 
     private String message;
-    // Day 11: populated by JwtService
     private String token;
     private String type;
     private UserResponse user;

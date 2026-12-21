@@ -9,6 +9,7 @@ import com.coffeeshop.backend.entity.User;
 import com.coffeeshop.backend.exception.DuplicateResourceException;
 import com.coffeeshop.backend.exception.UnauthorizedException;
 import com.coffeeshop.backend.repository.UserRepository;
+import com.coffeeshop.backend.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,7 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     @Transactional
     public UserResponse register(RegisterRequest request) {
@@ -52,9 +54,12 @@ public class AuthService {
             throw new UnauthorizedException("Invalid email or password");
         }
 
-        // Day 11: populate token and type ("Bearer") using JwtService
+        String token = jwtService.generateToken(user);
+
         return LoginResponse.builder()
                 .message("Login successful")
+                .token(token)
+                .type("Bearer")
                 .user(toUserResponse(user))
                 .build();
     }
