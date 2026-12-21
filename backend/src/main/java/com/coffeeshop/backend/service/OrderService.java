@@ -23,14 +23,30 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class OrderService {
+
+    private static final Map<OrderStatus, Set<OrderStatus>> ALLOWED_TRANSITIONS;
+
+    static {
+        EnumMap<OrderStatus, Set<OrderStatus>> map = new EnumMap<>(OrderStatus.class);
+        map.put(OrderStatus.PENDING, EnumSet.of(OrderStatus.CONFIRMED, OrderStatus.CANCELLED));
+        map.put(OrderStatus.CONFIRMED, EnumSet.of(OrderStatus.PREPARING, OrderStatus.CANCELLED));
+        map.put(OrderStatus.PREPARING, EnumSet.of(OrderStatus.READY, OrderStatus.CANCELLED));
+        map.put(OrderStatus.READY, EnumSet.of(OrderStatus.COMPLETED, OrderStatus.CANCELLED));
+        map.put(OrderStatus.COMPLETED, EnumSet.noneOf(OrderStatus.class));
+        map.put(OrderStatus.CANCELLED, EnumSet.noneOf(OrderStatus.class));
+        ALLOWED_TRANSITIONS = map;
+    }
 
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
@@ -115,6 +131,13 @@ public class OrderService {
                 .toList();
     }
 
+    public List<OrderResponse> getAllOrders() {
+        return orderRepository.findAllByOrderByCreatedAtDesc()
+                .stream()
+                .map(this::toOrderResponse)
+                .toList();
+    }
+
     public OrderResponse getOrderById(Long id, Authentication authentication) {
         Order order = orderRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Order not found with id: " + id));
@@ -126,6 +149,33 @@ public class OrderService {
             }
         }
         return toOrderResponse(order);
+    }
+
+    @Transactional
+    public OrderResponse updateOrderStatus(Long id, OrderStatus newStatus) {
+        if (newStatus == null) {
+            throw new BadRequestException("Order status is required");
+        }
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Order not found with id: " + id));
+
+        OrderStatus currentStatus = order.getStatus();
+        if (currentStatus == newStatus) {
+            throw new BadRequestException("Order is already in status: " + newStatus);
+        }
+
+        Set<OrderStatus> allowedNext = ALLOWED_TRANSITIONS.getOrDefault(
+                currentStatus,
+                EnumSet.noneOf(OrderStatus.class)
+        );
+        if (!allowedNext.contains(newStatus)) {
+            throw new BadRequestException(
+                    "Invalid status transition from " + currentStatus + " to " + newStatus
+            );
+        }
+
+        order.setStatus(newStatus);
+        return toOrderResponse(orderRepository.save(order));
     }
 
     @Transactional

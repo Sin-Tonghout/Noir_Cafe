@@ -2,6 +2,7 @@ package com.coffeeshop.backend.controller;
 
 import com.coffeeshop.backend.dto.CreateOrderRequest;
 import com.coffeeshop.backend.dto.OrderResponse;
+import com.coffeeshop.backend.dto.UpdateOrderStatusRequest;
 import com.coffeeshop.backend.service.OrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -41,12 +42,26 @@ public class OrderController {
         return ResponseEntity.ok(orderService.getMyOrders(authentication));
     }
 
+    @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<OrderResponse>> getAllOrders() {
+        return ResponseEntity.ok(orderService.getAllOrders());
+    }
+
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('CUSTOMER', 'ADMIN')")
     public ResponseEntity<OrderResponse> getOrderById(
             @PathVariable Long id,
             Authentication authentication) {
         return ResponseEntity.ok(orderService.getOrderById(id, authentication));
+    }
+
+    @PutMapping("/{id}/status")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<OrderResponse> updateOrderStatus(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateOrderStatusRequest request) {
+        return ResponseEntity.ok(orderService.updateOrderStatus(id, request.getStatus()));
     }
 
     @PutMapping("/{id}/cancel")
