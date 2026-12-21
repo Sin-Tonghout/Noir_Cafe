@@ -1,10 +1,13 @@
 package com.coffeeshop.backend.service;
 
+import com.coffeeshop.backend.dto.LoginRequest;
+import com.coffeeshop.backend.dto.LoginResponse;
 import com.coffeeshop.backend.dto.RegisterRequest;
 import com.coffeeshop.backend.dto.UserResponse;
 import com.coffeeshop.backend.entity.Role;
 import com.coffeeshop.backend.entity.User;
 import com.coffeeshop.backend.exception.DuplicateResourceException;
+import com.coffeeshop.backend.exception.UnauthorizedException;
 import com.coffeeshop.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -37,6 +40,23 @@ public class AuthService {
                 .build();
 
         return toUserResponse(userRepository.save(user));
+    }
+
+    public LoginResponse login(LoginRequest request) {
+        String normalizedEmail = request.getEmail().trim().toLowerCase(Locale.ROOT);
+
+        User user = userRepository.findByEmailIgnoreCase(normalizedEmail)
+                .orElseThrow(() -> new UnauthorizedException("Invalid email or password"));
+
+        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+            throw new UnauthorizedException("Invalid email or password");
+        }
+
+        // Day 11: populate token and type ("Bearer") using JwtService
+        return LoginResponse.builder()
+                .message("Login successful")
+                .user(toUserResponse(user))
+                .build();
     }
 
     public UserResponse toUserResponse(User user) {

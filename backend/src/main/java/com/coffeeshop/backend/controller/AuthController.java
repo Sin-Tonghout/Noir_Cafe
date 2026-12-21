@@ -1,5 +1,7 @@
 package com.coffeeshop.backend.controller;
 
+import com.coffeeshop.backend.dto.LoginRequest;
+import com.coffeeshop.backend.dto.LoginResponse;
 import com.coffeeshop.backend.dto.RegisterRequest;
 import com.coffeeshop.backend.dto.UserResponse;
 import com.coffeeshop.backend.service.AuthService;
@@ -23,5 +25,10 @@ public class AuthController {
     public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
         UserResponse created = authService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 }
