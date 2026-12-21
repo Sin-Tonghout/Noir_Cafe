@@ -29,6 +29,18 @@ CREATE TABLE IF NOT EXISTS products (
     CONSTRAINT chk_products_price_non_negative CHECK (price >= 0)
 );
 
--- To be added in upcoming phases:
 -- Day 8: users
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'CUSTOMER',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uk_users_email UNIQUE (email),
+    CONSTRAINT chk_users_role CHECK (role IN ('ADMIN', 'CUSTOMER'))
+);
+
+-- To be added in upcoming phases:
 -- Day 15: orders, order_items
