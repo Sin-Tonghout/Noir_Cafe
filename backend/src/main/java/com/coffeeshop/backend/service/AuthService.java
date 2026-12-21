@@ -1,0 +1,60 @@
+package com.coffeeshop.backend.service;
+
+import com.coffeeshop.backend.dto.RegisterRequest;
+import com.coffeeshop.backend.dto.UserResponse;
+import com.coffeeshop.backend.entity.Role;
+import com.coffeeshop.backend.entity.User;
+import com.coffeeshop.backend.exception.DuplicateResourceException;
+import com.coffeeshop.backend.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Locale;
+
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    @Transactional
+    public UserResponse register(RegisterRequest request) {
+        String normalizedEmail = request.getEmail().trim().toLowerCase(Locale.ROOT);
+        if (userRepository.existsByEmailIgnoreCase(normalizedEmail)) {
+            throw new DuplicateResourceException("Email is already registered: " + normalizedEmail);
+        }
+
+        User user = User.builder()
+                .fullName(request.getFullName().trim())
+                .email(normalizedEmail)
+                .password(passwordEncoder.encode(request.getPassword()))
+                .phone(normalizeOptional(request.getPhone()))
+                .role(Role.CUSTOMER)
+                .build();
+
+        return toUserResponse(userRepository.save(user));
+    }
+
+    public UserResponse toUserResponse(User user) {
+        return UserResponse.builder()
+                .id(user.getId())
+                .fullName(user.getFullName())
+                .email(user.getEmail())
+                .phone(user.getPhone())
+                .role(user.getRole())
+                .createdAt(user.getCreatedAt())
+                .build();
+    }
+
+    private String normalizeOptional(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
+}
