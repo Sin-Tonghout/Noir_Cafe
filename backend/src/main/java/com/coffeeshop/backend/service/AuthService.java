@@ -64,6 +64,13 @@ public class AuthService {
                 .build();
     }
 
+    public UserResponse getCurrentUser(String email) {
+        String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+        User user = userRepository.findByEmailIgnoreCase(normalizedEmail)
+                .orElseThrow(() -> new UnauthorizedException("Authenticated user not found"));
+        return toUserResponse(user);
+    }
+
     public UserResponse toUserResponse(User user) {
         return UserResponse.builder()
                 .id(user.getId())
