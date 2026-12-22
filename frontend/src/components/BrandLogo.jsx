@@ -1,16 +1,44 @@
 import { Link } from "react-router-dom";
 
-export default function BrandLogo({ dark = false, to = "/" }) {
-  return (
-    <Link
-      to={to}
-      className={dark ? "brand-logo brand-logo--dark" : "brand-logo"}
-      aria-label="Café Noir home"
-    >
+export default function BrandLogo({
+  dark = false,
+  size = "md",
+  to = "/",
+  staticLogo = false,
+  className = "",
+}) {
+  const classes = [
+    "brand-logo",
+    dark ? "brand-logo--dark" : "",
+    size === "sm" ? "brand-logo--sm" : "",
+    size === "lg" ? "brand-logo--lg" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const inner = (
+    <>
       <span className="brand-name">
-        Café Noir<span className="brand-dot">.</span>
+        Caf&eacute; Noir<span className="brand-dot">.</span>
       </span>
-      <span className="brand-tagline">COFFEE · CRAFT · CULTURE</span>
+      <span className="brand-tagline">
+        COFFEE &middot; CRAFT &middot; CULTURE
+      </span>
+    </>
+  );
+
+  if (staticLogo) {
+    return (
+      <div className={classes} aria-label={"Caf\u00e9 Noir"}>
+        {inner}
+      </div>
+    );
+  }
+
+  return (
+    <Link to={to} className={classes} aria-label={"Caf\u00e9 Noir home"}>
+      {inner}
     </Link>
   );
 }
