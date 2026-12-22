@@ -1566,3 +1566,93 @@
     padding: 1.35rem;
   }
 }
+/* === Larger Typography & Navbar Logo Scale === */
+html {
+  font-size: 17px;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* Bigger Navbar Logo */
+.cn-navbar .brand-logo .brand-name,
+.cn-admin-sidebar .brand-logo .brand-name {
+  font-size: 1.85rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.cn-navbar .brand-logo .brand-tagline,
+.cn-admin-sidebar .brand-logo .brand-tagline {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+}
+
+.brand-logo--lg .brand-name {
+  font-size: 2.15rem;
+}
+
+/* Larger Nav Links & Buttons */
+.cn-navbar .cn-nav-link,
+.cn-mobile-drawer-link {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.cn-btn {
+  font-size: 0.98rem;
+}
+
+.cn-btn-sm {
+  font-size: 0.9rem;
+}
+
+.cn-btn-lg {
+  font-size: 1.08rem;
+}
+
+/* Larger Cards, Forms & Footer Text */
+.cn-product-name {
+  font-size: 1.2rem;
+}
+
+.cn-product-desc {
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.cn-product-price {
+  font-size: 1.2rem;
+}
+
+.cn-product-cat {
+  font-size: 0.82rem;
+}
+
+.cn-hero-lead,
+.cn-section-sub {
+  font-size: 1.12rem;
+}
+
+.cn-input,
+.cn-select,
+.cn-textarea {
+  font-size: 1rem;
+}
+
+.cn-footer-text,
+.cn-footer-link {
+  font-size: 0.96rem;
+}
+
+.cn-table th,
+.cn-table td {
+  font-size: 0.96rem;
+}
+/* === Remove Badge Dots === */
+.cn-product-badge-pos,
+.cn-badge-dot {
+  display: none !important;
+}

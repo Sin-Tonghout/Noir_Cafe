@@ -5,10 +5,12 @@ import { CartProvider } from "./context/CartContext";
 import { ToastProvider } from "./context/ToastContext";
 import ToastContainer from "./components/shared/ToastContainer";
 import ProtectedRoute from "./components/shared/ProtectedRoute";
+import HomePage from "./pages/HomePage";
+import MenuPage from "./pages/MenuPage";
+import ProductDetailsPage from "./pages/ProductDetailsPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ProfilePage from "./pages/ProfilePage";
-import MenuPage from "./pages/MenuPage";
 import CartPage from "./pages/CartPage";
 import OrdersPage from "./pages/OrdersPage";
 import DashboardPage from "./pages/admin/DashboardPage";
@@ -24,8 +26,9 @@ export default function App() {
         <ToastProvider>
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<Navigate to="/menu" replace />} />
+              <Route path="/" element={<HomePage />} />
               <Route path="/menu" element={<MenuPage />} />
+              <Route path="/products/:id" element={<ProductDetailsPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/cart" element={<CartPage />} />
@@ -85,7 +88,7 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
-              <Route path="*" element={<Navigate to="/menu" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <ToastContainer />
           </BrowserRouter>

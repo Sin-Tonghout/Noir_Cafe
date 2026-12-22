@@ -77,6 +77,11 @@ export default function CustomerNavbar() {
           <nav aria-label="Primary navigation">
             <ul className="cn-nav-links">
               <li>
+                <NavLink to="/" end className={navLinkClass}>
+                  Home
+                </NavLink>
+              </li>
+              <li>
                 <NavLink to="/menu" className={navLinkClass}>
                   Menu
                 </NavLink>
@@ -227,6 +232,16 @@ export default function CustomerNavbar() {
             </div>
 
             <div className="cn-mobile-drawer-links">
+              <NavLink
+                to="/"
+                end
+                onClick={() => setDrawerOpen(false)}
+                className={({ isActive }) =>
+                  isActive ? "cn-mobile-drawer-link cn-mobile-drawer-link--active" : "cn-mobile-drawer-link"
+                }
+              >
+                Home
+              </NavLink>
               <NavLink
                 to="/menu"
                 onClick={() => setDrawerOpen(false)}
