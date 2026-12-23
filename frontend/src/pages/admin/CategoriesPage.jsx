@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../../api/client";
 import AdminLayout from "../../components/admin/AdminLayout";
+import TablePagination from "../../components/admin/TablePagination";
 import { useToast } from "../../context/ToastContext";
 
 const EMPTY_FORM = {
@@ -10,10 +11,13 @@ const EMPTY_FORM = {
   active: true,
 };
 
+const PAGE_SIZE = 10;
+
 export default function CategoriesPage() {
   const { toast } = useToast();
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -33,6 +37,10 @@ export default function CategoriesPage() {
   useEffect(() => {
     load();
   }, []);
+
+  useEffect(() => {
+    setPage(1);
+  }, [search]);
 
   const openCreate = () => {
     setForm(EMPTY_FORM);
@@ -114,36 +122,38 @@ export default function CategoriesPage() {
     );
   }, [categories, search]);
 
+  const paged = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
   return (
     <AdminLayout
       title="Categories"
       subtitle="Organize drinks into clean storefront categories."
-      actions={
-        <button
-          type="button"
-          className="btn btn-dark rounded-pill px-4"
-          onClick={openCreate}
-        >
-          + Add Category
-        </button>
-      }
     >
-      {error && <div className="alert alert-danger small">{error}</div>}
+      {error && <div className="alert alert-danger small rounded-3">{error}</div>}
 
-      <div className="d-flex justify-content-end mb-4">
-        <input
-          type="search"
-          className="form-control rounded-pill px-3"
-          style={{ maxWidth: 280, borderColor: "var(--cn-border, #E6D8C8)" }}
-          placeholder="Search categories..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
+      <div className="cn-table-card">
+        <div className="cn-table-toolbar">
+          <div className="fw-semibold" style={{ fontSize: "1.05rem" }}>
+            All Categories ({filtered.length})
+          </div>
+          <div className="cn-toolbar-controls">
+            <input
+              type="search"
+              className="form-control cn-input"
+              style={{ width: 220 }}
+              placeholder="Search categories..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <button type="button" className="cn-btn-primary" onClick={openCreate}>
+              <i className="bi bi-plus-lg" />
+              <span>Add Category</span>
+            </button>
+          </div>
+        </div>
 
-      <div className="card p-3">
-        <div className="table-responsive">
-          <table className="table align-middle mb-0">
+        <div className="cn-table-scroll">
+          <table className="cn-data-table">
             <thead>
               <tr>
                 <th>ID</th>
@@ -155,57 +165,61 @@ export default function CategoriesPage() {
             </thead>
             <tbody>
               {loading ? (
+                Array.from({ length: 4 }).map((_, i) => (
+                  <tr key={i}>
+                    {Array.from({ length: 5 }).map((__, j) => (
+                      <td key={j}><div className="cn-skeleton" style={{ width: "75%" }} /></td>
+                    ))}
+                  </tr>
+                ))
+              ) : paged.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="text-center text-muted py-4">
-                    Loading categories...
-                  </td>
-                </tr>
-              ) : filtered.length === 0 ? (
-                <tr>
-                  <td colSpan="5" className="text-center text-muted py-4">
+                  <td colSpan="5" className="text-center py-5 text-muted">
+                    <i className="bi bi-inbox fs-2 d-block mb-2 opacity-50" />
                     No matching categories found.
                   </td>
                 </tr>
               ) : (
-                filtered.map((c) => (
+                paged.map((c) => (
                   <tr key={c.id}>
                     <td className="fw-semibold">#{c.id}</td>
                     <td className="fw-semibold">{c.name}</td>
                     <td className="text-muted">{c.description || "-"}</td>
                     <td>
-                      <span
-                        className="badge rounded-pill px-3 py-2"
-                        style={
-                          c.active
-                            ? { backgroundColor: "#D4EDDA", color: "#155724" }
-                            : { backgroundColor: "#F8D7DA", color: "#842029" }
-                        }
-                      >
+                      <span className={`cn-status-badge ${c.active ? "cn-status-active" : "cn-status-inactive"}`}>
                         {c.active ? "Active" : "Inactive"}
                       </span>
                     </td>
                     <td className="text-end text-nowrap">
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-outline-dark rounded-pill px-3 me-2"
-                        onClick={() => openEdit(c)}
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-outline-secondary rounded-pill px-3 me-2"
-                        onClick={() => toggleActive(c)}
-                      >
-                        {c.active ? "Disable" : "Enable"}
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-outline-danger rounded-pill px-3"
-                        onClick={() => removeCat(c)}
-                      >
-                        Delete
-                      </button>
+                      <div className="d-inline-flex align-items-center gap-1">
+                        <button
+                          type="button"
+                          className="cn-action-btn"
+                          title="Edit"
+                          aria-label={`Edit ${c.name}`}
+                          onClick={() => openEdit(c)}
+                        >
+                          <i className="bi bi-pencil" />
+                        </button>
+                        <button
+                          type="button"
+                          className="cn-action-btn"
+                          title={c.active ? "Disable category" : "Enable category"}
+                          aria-label={c.active ? `Disable ${c.name}` : `Enable ${c.name}`}
+                          onClick={() => toggleActive(c)}
+                        >
+                          <i className={`bi ${c.active ? "bi-eye-slash" : "bi-eye"}`} />
+                        </button>
+                        <button
+                          type="button"
+                          className="cn-action-btn cn-action-btn--danger"
+                          title="Delete"
+                          aria-label={`Delete ${c.name}`}
+                          onClick={() => removeCat(c)}
+                        >
+                          <i className="bi bi-trash" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -213,9 +227,15 @@ export default function CategoriesPage() {
             </tbody>
           </table>
         </div>
+
+        <TablePagination
+          page={page}
+          totalItems={filtered.length}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPage}
+        />
       </div>
 
-      {/* Add / Edit Modal */}
       {modalOpen && (
         <div
           className="modal d-block"
@@ -223,26 +243,19 @@ export default function CategoriesPage() {
           style={{ backgroundColor: "rgba(33,26,23,0.55)" }}
           onClick={() => setModalOpen(false)}
         >
-          <div
-            className="modal-dialog modal-dialog-centered"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <form className="modal-content" onSubmit={handleSave}>
+          <div className="modal-dialog modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+            <form className="modal-content cn-modal-content" onSubmit={handleSave}>
               <div className="modal-header">
                 <h2 className="modal-title h5 mb-0">
                   {form.id ? `Edit Category #${form.id}` : "Add Category"}
                 </h2>
-                <button
-                  type="button"
-                  className="btn-close"
-                  onClick={() => setModalOpen(false)}
-                />
+                <button type="button" className="btn-close" onClick={() => setModalOpen(false)} />
               </div>
               <div className="modal-body d-grid gap-3">
                 <div>
                   <label className="form-label fw-semibold">Category Name</label>
                   <input
-                    className="form-control"
+                    className="form-control cn-input"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     required
@@ -253,7 +266,7 @@ export default function CategoriesPage() {
                   <label className="form-label fw-semibold">Description</label>
                   <textarea
                     rows={2}
-                    className="form-control"
+                    className="form-control cn-input"
                     value={form.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                   />
@@ -272,19 +285,12 @@ export default function CategoriesPage() {
                 </div>
               </div>
               <div className="modal-footer">
-                <button
-                  type="button"
-                  className="btn btn-outline-dark rounded-pill px-4"
-                  onClick={() => setModalOpen(false)}
-                >
+                <button type="button" className="cn-btn-outline" onClick={() => setModalOpen(false)}>
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="btn btn-dark rounded-pill px-4"
-                  disabled={saving}
-                >
-                  {saving ? "Saving..." : "Save Category"}
+                <button type="submit" className="cn-btn-primary" disabled={saving}>
+                  <i className="bi bi-check-lg" />
+                  <span>{saving ? "Saving..." : "Save Category"}</span>
                 </button>
               </div>
             </form>

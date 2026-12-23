@@ -1,0 +1,339 @@
+:root,
+[data-cn-theme="light"] {
+  --cn-espresso: #211a17;
+  --cn-coffee: #6f4e37;
+  --cn-coffee-hover: #5a3e2b;
+  --cn-caramel: #c68b59;
+  --cn-cream: #f5ebdd;
+  --cn-bg: #fffdf8;
+  --cn-surface: #ffffff;
+  --cn-surface-alt: #fcf8f3;
+  --cn-sidebar-bg: #211a17;
+  --cn-sidebar-text: #e9dfd3;
+  --cn-sidebar-active: rgba(198, 139, 89, 0.2);
+  --cn-text: #211a17;
+  --cn-text-muted: #6c5d52;
+  --cn-border: #e6d8c8;
+  --cn-border-soft: #f1e8dc;
+  --cn-row-hover: #faf4ec;
+  --cn-shadow: 0 10px 30px rgba(33, 26, 23, 0.06);
+  --cn-input-bg: #ffffff;
+  --cn-badge-green-bg: #e6f4ea;
+  --cn-badge-green-fg: #1b6537;
+  --cn-badge-gray-bg: #efece8;
+  --cn-badge-gray-fg: #544d47;
+  --cn-badge-orange-bg: #fff1e0;
+  --cn-badge-orange-fg: #a15207;
+  --cn-badge-blue-bg: #e7f0ff;
+  --cn-badge-blue-fg: #1d4ed8;
+  --cn-badge-caramel-bg: #f6e7d8;
+  --cn-badge-caramel-fg: #7a4b23;
+  --cn-badge-red-bg: #fdeaea;
+  --cn-badge-red-fg: #9f1d24;
+}
+
+[data-cn-theme="dark"] {
+  --cn-bg: #15110f;
+  --cn-surface: #1e1815;
+  --cn-surface-alt: #261e1a;
+  --cn-sidebar-bg: #120e0c;
+  --cn-sidebar-text: #f3ece4;
+  --cn-sidebar-active: rgba(198, 139, 89, 0.24);
+  --cn-text: #f5ede4;
+  --cn-text-muted: #b4a395;
+  --cn-border: #362b25;
+  --cn-border-soft: #2b221d;
+  --cn-row-hover: #28201b;
+  --cn-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --cn-input-bg: #181310;
+  --cn-badge-green-bg: rgba(46, 160, 91, 0.2);
+  --cn-badge-green-fg: #7ee2a3;
+  --cn-badge-gray-bg: rgba(180, 168, 158, 0.18);
+  --cn-badge-gray-fg: #d5ccc4;
+  --cn-badge-orange-bg: rgba(235, 145, 52, 0.2);
+  --cn-badge-orange-fg: #f8be7c;
+  --cn-badge-blue-bg: rgba(96, 155, 255, 0.2);
+  --cn-badge-blue-fg: #9bc2ff;
+  --cn-badge-caramel-bg: rgba(198, 139, 89, 0.24);
+  --cn-badge-caramel-fg: #ecc097;
+  --cn-badge-red-bg: rgba(235, 87, 87, 0.2);
+  --cn-badge-red-fg: #f8a1a1;
+}
+
+.cn-admin-app { min-height: 100vh; background-color: var(--cn-bg); color: var(--cn-text); font-family: "Inter", system-ui, sans-serif; font-size: 15.5px; display: flex; transition: background-color 0.25s ease, color 0.25s ease; }
+.cn-admin-app h1, .cn-admin-app h2, .cn-admin-app h3 { font-family: "Poppins", sans-serif; }
+.cn-sidebar { width: 268px; flex-shrink: 0; background: var(--cn-sidebar-bg); color: var(--cn-sidebar-text); display: flex; flex-direction: column; padding: 1.5rem 1.15rem; border-right: 1px solid rgba(255,255,255,0.06); }
+.cn-css-logo { display: flex; align-items: center; gap: 0.75rem; padding: 0.35rem 0.5rem 1.5rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.cn-css-logo-mark { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, var(--cn-caramel), var(--cn-coffee)); display: flex; align-items: center; justify-content: center; color: #fffdf8; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 1.1rem; }
+.cn-css-logo-title { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.28rem; line-height: 1.1; color: #fffdf8; }
+.cn-css-logo-sub { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cn-caramel); font-weight: 600; }
+.cn-nav-item { display: flex; align-items: center; gap: 0.85rem; width: 100%; padding: 0.78rem 1rem; margin-bottom: 0.3rem; border: none; border-radius: 12px; background: transparent; color: var(--cn-sidebar-text); font-size: 0.96rem; font-weight: 500; text-align: left; cursor: pointer; transition: all 0.18s ease; }
+.cn-nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.cn-nav-item.active { background: var(--cn-sidebar-active); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 var(--cn-caramel); }
+.cn-nav-item i { font-size: 1.15rem; color: var(--cn-caramel); }
+.cn-sidebar-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.cn-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cn-topbar { min-height: 82px; padding: 1.1rem 1.75rem; background: var(--cn-surface); border-bottom: 1px solid var(--cn-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 20; }
+.cn-topbar-title { font-size: 1.55rem; font-weight: 700; margin: 0; color: var(--cn-text); }
+.cn-breadcrumb { font-size: 0.85rem; color: var(--cn-text-muted); }
+.cn-topbar-search { position: relative; min-width: 220px; }
+.cn-topbar-search i { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--cn-text-muted); }
+.cn-input, .cn-select { background-color: var(--cn-input-bg); color: var(--cn-text); border: 1px solid var(--cn-border); border-radius: 11px; font-size: 0.93rem; }
+.cn-input:focus, .cn-select:focus { background-color: var(--cn-input-bg); color: var(--cn-text); border-color: var(--cn-caramel); box-shadow: 0 0 0 3px rgba(198,139,89,0.2); }
+.cn-topbar-search .cn-input { padding-left: 2.4rem; }
+.cn-theme-toggle { width: 56px; height: 30px; border-radius: 999px; border: 1px solid var(--cn-border); background: var(--cn-surface-alt); position: relative; cursor: pointer; padding: 0; display: inline-flex; align-items: center; }
+.cn-theme-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--cn-coffee); color: #fffdf8; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; position: absolute; left: 3px; transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1); }
+[data-cn-theme="dark"] .cn-theme-thumb { transform: translateX(25px); background: var(--cn-caramel); color: #211a17; }
+.cn-icon-circle { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--cn-border); background: var(--cn-surface-alt); color: var(--cn-text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.cn-content { padding: 1.75rem; flex: 1; }
+.cn-table-card { background: var(--cn-surface); border: 1px solid var(--cn-border); border-radius: 20px; box-shadow: var(--cn-shadow); overflow: hidden; }
+.cn-table-toolbar { padding: 1.25rem 1.5rem; background: var(--cn-surface-alt); border-bottom: 1px solid var(--cn-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; }
+.cn-toolbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+.cn-btn-primary { background-color: var(--cn-coffee); border: 1px solid var(--cn-coffee); color: #fffdf8; border-radius: 11px; padding: 0.55rem 1.15rem; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 0.45rem; }
+.cn-btn-primary:hover { background-color: var(--cn-coffee-hover); color: #fffdf8; }
+.cn-btn-outline { background: var(--cn-surface); border: 1px solid var(--cn-border); color: var(--cn-text); border-radius: 11px; padding: 0.55rem 1rem; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 0.45rem; }
+.cn-table-scroll { max-height: 580px; overflow: auto; }
+.cn-data-table { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; color: var(--cn-text); }
+.cn-data-table thead th { position: sticky; top: 0; z-index: 5; background: var(--cn-cream); color: var(--cn-espresso); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 1rem 1.2rem; border-bottom: 1px solid var(--cn-border); white-space: nowrap; }
+[data-cn-theme="dark"] .cn-data-table thead th { background: #2b221d; color: #f3e4d2; }
+.cn-data-table tbody td { padding: 1.05rem 1.2rem; border-bottom: 1px solid var(--cn-border-soft); vertical-align: middle; font-size: 0.95rem; }
+.cn-data-table tbody tr:hover td { background-color: var(--cn-row-hover); }
+.cn-data-table tbody tr:last-child td { border-bottom: none; }
+.cn-sort-btn { border: none; background: transparent; color: inherit; font: inherit; text-transform: inherit; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0; cursor: pointer; }
+.cn-status-badge { display: inline-flex; align-items: center; padding: 0.36rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+.cn-status-active, .cn-status-ready, .cn-status-completed { background: var(--cn-badge-green-bg); color: var(--cn-badge-green-fg); }
+.cn-status-inactive { background: var(--cn-badge-gray-bg); color: var(--cn-badge-gray-fg); }
+.cn-status-pending { background: var(--cn-badge-orange-bg); color: var(--cn-badge-orange-fg); }
+.cn-status-confirmed { background: var(--cn-badge-blue-bg); color: var(--cn-badge-blue-fg); }
+.cn-status-preparing { background: var(--cn-badge-caramel-bg); color: var(--cn-badge-caramel-fg); }
+.cn-status-cancelled { background: var(--cn-badge-red-bg); color: var(--cn-badge-red-fg); }
+.cn-action-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--cn-border); background: var(--cn-surface); color: var(--cn-text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; }
+.cn-action-btn:hover { border-color: var(--cn-caramel); background: var(--cn-cream); color: var(--cn-espresso); }
+[data-cn-theme="dark"] .cn-action-btn:hover { background: #332821; color: #fffdf8; }
+.cn-action-btn--danger:hover { border-color: #d64545; background: var(--cn-badge-red-bg); color: var(--cn-badge-red-fg); }
+.cn-skeleton { height: 16px; border-radius: 8px; background: linear-gradient(90deg, var(--cn-border-soft) 25%, var(--cn-border) 50%, var(--cn-border-soft) 75%); background-size: 200% 100%; animation: cnShimmer 1.4s infinite linear; }
+@keyframes cnShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.cn-pagination { padding: 1rem 1.5rem; background: var(--cn-surface-alt); border-top: 1px solid var(--cn-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.92rem; color: var(--cn-text-muted); }
+.cn-page-btn { min-width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--cn-border); background: var(--cn-surface); color: var(--cn-text); font-weight: 600; font-size: 0.9rem; padding: 0 0.7rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.cn-page-btn.active { background: var(--cn-coffee); border-color: var(--cn-coffee); color: #fffdf8; }
+.cn-page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.cn-modal-content { background: var(--cn-surface); color: var(--cn-text); border: 1px solid var(--cn-border); border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); }
+.cn-modal-content .modal-header, .cn-modal-content .modal-footer { border-color: var(--cn-border); }
+@media (max-width: 991.98px) { .cn-sidebar { position: fixed; top: 0; left: 0; bottom: 0; z-index: 1040; transform: translateX(-100%); } .cn-sidebar.open { transform: translateX(0); } }
+/* Center alignment & edge padding for all admin tables */
+.cn-data-table thead th,
+.cn-data-table tbody td {
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 1rem 1.35rem !important;
+}
+
+.cn-data-table thead th:first-child,
+.cn-data-table tbody td:first-child {
+  padding-left: 1.75rem !important;
+}
+
+.cn-data-table thead th:last-child,
+.cn-data-table tbody td:last-child {
+  padding-right: 1.75rem !important;
+}
+/* =========================================================
+   Upgrade ALL existing Admin Modals to Slide-Over Drawers
+   (Applies immediately to Products, Categories, Orders, Customers)
+   ========================================================= */
+.modal.d-block {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: stretch !important;
+  padding: 0 !important;
+  background-color: rgba(21, 17, 15, 0.45) !important;
+  backdrop-filter: blur(4px);
+  overflow: hidden !important;
+}
+
+.modal.d-block .modal-dialog {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 500px !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  display: flex !important;
+  align-items: stretch !important;
+  transform: none !important;
+  animation: cnDrawerSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cnDrawerSlide {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.modal.d-block .modal-content,
+.modal.d-block .cn-modal-content {
+  height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-left: 1px solid #e7dacb !important;
+  background: #fffdf8 !important;
+  color: #211a17 !important;
+  box-shadow: -18px 0 48px rgba(33, 26, 23, 0.16) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.modal.d-block .modal-header {
+  background: #211a17 !important;
+  color: #fffdf8 !important;
+  border-bottom: 2px solid #c68b59 !important;
+  border-radius: 0 !important;
+  padding: 1.35rem 1.75rem !important;
+}
+
+.modal.d-block .modal-header .modal-title {
+  color: #fffdf8 !important;
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.modal.d-block .modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+  opacity: 0.8 !important;
+}
+
+.modal.d-block .modal-body {
+  padding: 1.75rem !important;
+  overflow-y: auto !important;
+  flex: 1 !important;
+}
+
+.modal.d-block .modal-footer {
+  background: #f9f4ec !important;
+  border-top: 1px solid #e7dacb !important;
+  padding: 1.15rem 1.75rem !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 575.98px) {
+  .modal.d-block .modal-dialog {
+    max-width: 100% !important;
+  }
+}
+/* =========================================================
+   Centered Pop-Up Modal Style (Products, Categories, Orders, Customers)
+   Comfortable outer margin, generous padding & Café Noir colors
+   ========================================================= */
+.modal.d-block {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 1.5rem !important;
+  background-color: rgba(33, 26, 23, 0.5) !important;
+  backdrop-filter: blur(4px);
+  overflow-y: auto !important;
+}
+
+.modal.d-block .modal-dialog {
+  margin: auto !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: auto !important;
+  max-height: calc(100vh - 3rem) !important;
+  display: flex !important;
+  align-items: center !important;
+  animation: cnPopupIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes cnPopupIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal.d-block .modal-content,
+.modal.d-block .cn-modal-content {
+  width: 100% !important;
+  height: auto !important;
+  max-height: calc(100vh - 3rem) !important;
+  border-radius: 20px !important;
+  border: 1px solid #e7d8c6 !important;
+  background: #fffdf8 !important;
+  color: #211a17 !important;
+  box-shadow: 0 24px 60px rgba(33, 26, 23, 0.22) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.modal.d-block .modal-header {
+  background: #211a17 !important;
+  color: #fffdf8 !important;
+  border-bottom: 2px solid #c68b59 !important;
+  border-radius: 0 !important;
+  padding: 1.25rem 1.75rem !important;
+  flex-shrink: 0 !important;
+}
+
+.modal.d-block .modal-header .modal-title {
+  color: #fffdf8 !important;
+  font-family: "Poppins", sans-serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+.modal.d-block .modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+  opacity: 0.8 !important;
+  margin: 0 !important;
+}
+
+.modal.d-block .modal-body {
+  padding: 1.75rem 2rem !important;
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+}
+
+.modal.d-block .modal-body .form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: #6e5d52;
+}
+
+.modal.d-block .modal-body .form-control,
+.modal.d-block .modal-body .form-select {
+  padding: 0.65rem 0.95rem;
+  border-radius: 12px;
+}
+
+.modal.d-block .modal-footer {
+  background: #f5ebdd !important;
+  border-top: 1px solid #e7d8c6 !important;
+  padding: 1.15rem 1.75rem !important;
+  gap: 0.75rem !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 575.98px) {
+  .modal.d-block {
+    padding: 0.85rem !important;
+  }
+  .modal.d-block .modal-body {
+    padding: 1.25rem 1.25rem !important;
+  }
+  .modal.d-block .modal-header,
+  .modal.d-block .modal-footer {
+    padding: 1rem 1.25rem !important;
+  }
+}
+/* Widen centered pop-up modals */
+.modal.d-block .modal-dialog {
+  max-width: 780px !important;
+  width: 92% !important;
+}
+
+@media (max-width: 767.98px) {
+  .modal.d-block .modal-dialog {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}

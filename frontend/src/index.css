@@ -1332,3 +1332,166 @@ textarea {
   font-size: 0.95rem !important;
   padding: 0.55rem 1.2rem !important;
 }
+/* === Polished Admin Tables, SVG Action Buttons & Pagination === */
+.cn-table-card {
+  background: #ffffff;
+  border: 1px solid #e6d8c8;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(74, 55, 43, 0.05);
+  overflow: hidden;
+}
+
+.cn-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.15rem 1.4rem;
+  background: #fcfaf7;
+  border-bottom: 1px solid #e6d8c8;
+}
+
+.cn-table-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2c211b;
+}
+
+.cn-table-styled {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.cn-table-styled thead th {
+  background: #f5ebdd;
+  color: #4a372b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid #e6d8c8;
+  white-space: nowrap;
+}
+
+.cn-table-styled tbody td {
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid #f0e6da;
+  color: #2c211b;
+  vertical-align: middle;
+  font-size: 0.95rem;
+}
+
+.cn-table-styled tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cn-table-styled tbody tr:hover td {
+  background: #fbf7f2;
+}
+
+.cn-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cn-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #e6d8c8;
+  background: #ffffff;
+  color: #4a372b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cn-icon-btn:hover:not(:disabled) {
+  background: #f5ebdd;
+  border-color: #6f4e37;
+  color: #2c211b;
+  transform: translateY(-1px);
+}
+
+.cn-icon-btn--danger {
+  color: #9e2a2b;
+  border-color: #f1c6c6;
+  background: #fff9f9;
+}
+
+.cn-icon-btn--danger:hover:not(:disabled) {
+  background: #fdecec;
+  border-color: #c93b3b;
+  color: #7d1d1d;
+}
+
+.cn-icon-btn--success {
+  color: #1e6b3b;
+  border-color: #c2e5ce;
+  background: #f5fbf7;
+}
+
+.cn-icon-btn--success:hover:not(:disabled) {
+  background: #e2f4e8;
+  border-color: #1e6b3b;
+}
+
+.cn-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cn-pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.4rem;
+  background: #fcfaf7;
+  border-top: 1px solid #e6d8c8;
+  font-size: 0.9rem;
+  color: #6b584b;
+}
+
+.cn-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.7rem;
+  border-radius: 10px;
+  border: 1px solid #e6d8c8;
+  background: #ffffff;
+  color: #4a372b;
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cn-page-btn:hover:not(:disabled) {
+  background: #f5ebdd;
+  border-color: #6f4e37;
+}
+
+.cn-page-btn--active {
+  background: #6f4e37;
+  border-color: #6f4e37;
+  color: #fffdf8;
+}
+
+.cn-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

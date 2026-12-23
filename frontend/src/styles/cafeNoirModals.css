@@ -1,0 +1,329 @@
+/* =========================================================
+   Café Noir — Premium Slide-Over Drawer Suite
+   (Add New / Edit / View Details / Print Receipt)
+   ========================================================= */
+.cnm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(21, 17, 15, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1055;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+  animation: cnmFade 0.2s ease;
+}
+
+@keyframes cnmFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cnmSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.cnm-dialog {
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  max-height: 100vh;
+  background: #fffdf8;
+  color: #211a17;
+  border-left: 1px solid #e7dacb;
+  box-shadow: -18px 0 48px rgba(33, 26, 23, 0.16);
+  display: flex;
+  flex-direction: column;
+  animation: cnmSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 0;
+}
+
+.cnm-dialog--wide {
+  max-width: 560px;
+}
+
+[data-cnd-theme="dark"] .cnm-dialog,
+[data-theme="dark"] .cnm-dialog {
+  background: #1b1613;
+  color: #f6efe6;
+  border-left-color: #332923;
+  box-shadow: -20px 0 56px rgba(0, 0, 0, 0.55);
+}
+
+/* Sticky Top Header */
+.cnm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 1.75rem;
+  background: #211a17;
+  color: #fffdf8;
+  border-bottom: 2px solid #c68b59;
+  flex-shrink: 0;
+}
+
+.cnm-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+  opacity: 0.75;
+}
+
+.cnm-header .btn-close:hover {
+  opacity: 1;
+}
+
+.cnm-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: #fffdf8;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Scrollable Body */
+.cnm-body {
+  padding: 1.75rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Sticky Bottom Footer */
+.cnm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.15rem 1.75rem;
+  background: #f9f4ec;
+  border-top: 1px solid #e7dacb;
+  flex-shrink: 0;
+}
+
+[data-cnd-theme="dark"] .cnm-footer,
+[data-theme="dark"] .cnm-footer {
+  background: #15110f;
+  border-top-color: #332923;
+}
+
+/* Clean Minimal Form Fields */
+.cnm-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #7c6b5e;
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+[data-cnd-theme="dark"] .cnm-label,
+[data-theme="dark"] .cnm-label {
+  color: #b7a697;
+}
+
+.cnm-input,
+.cnm-select,
+.cnm-textarea {
+  width: 100%;
+  padding: 0.68rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid #dfd1c0;
+  background: #ffffff;
+  color: #211a17;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cnm-input:focus,
+.cnm-select:focus,
+.cnm-textarea:focus {
+  border-color: #c68b59;
+  box-shadow: 0 0 0 3px rgba(198, 139, 89, 0.2);
+}
+
+.cnm-input.is-invalid,
+.cnm-select.is-invalid {
+  border-color: #dc3545;
+}
+
+[data-cnd-theme="dark"] .cnm-input,
+[data-cnd-theme="dark"] .cnm-select,
+[data-cnd-theme="dark"] .cnm-textarea,
+[data-theme="dark"] .cnm-input,
+[data-theme="dark"] .cnm-select,
+[data-theme="dark"] .cnm-textarea {
+  background: #241d19;
+  color: #f6efe6;
+  border-color: #3d3028;
+}
+
+.cnm-error {
+  font-size: 0.78rem;
+  color: #c93b3b;
+  margin-top: 0.3rem;
+}
+
+/* Image Preview */
+.cnm-image-preview {
+  width: 100%;
+  height: 190px;
+  border-radius: 14px;
+  border: 1.5px dashed #d3bfa9;
+  background: #f5ebdd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+[data-cnd-theme="dark"] .cnm-image-preview,
+[data-theme="dark"] .cnm-image-preview {
+  background: #261e1a;
+  border-color: #46382f;
+}
+
+.cnm-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Clean Details Layout */
+.cnm-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.cnm-detail-item {
+  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #ece0d1;
+}
+
+[data-cnd-theme="dark"] .cnm-detail-item,
+[data-theme="dark"] .cnm-detail-item {
+  background: #241d19;
+  border-color: #352a24;
+}
+
+.cnm-detail-label {
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8c7a6b;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.cnm-detail-value {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #211a17;
+}
+
+[data-cnd-theme="dark"] .cnm-detail-value,
+[data-theme="dark"] .cnm-detail-value {
+  color: #f6efe6;
+}
+
+/* Buttons */
+.cnm-btn-primary {
+  background: #6f4e37;
+  color: #fffdf8;
+  border: none;
+  border-radius: 10px;
+  padding: 0.62rem 1.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.cnm-btn-primary:hover:not(:disabled) {
+  background: #5a3e2b;
+  transform: translateY(-1px);
+}
+
+.cnm-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cnm-btn-outline {
+  background: transparent;
+  color: #211a17;
+  border: 1px solid #d6c5b3;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cnm-btn-outline:hover {
+  background: #efe4d6;
+}
+
+[data-cnd-theme="dark"] .cnm-btn-outline,
+[data-theme="dark"] .cnm-btn-outline {
+  color: #f6efe6;
+  border-color: #46382f;
+}
+
+[data-cnd-theme="dark"] .cnm-btn-outline:hover,
+[data-theme="dark"] .cnm-btn-outline:hover {
+  background: #28201b;
+}
+
+/* Printable Thermal Receipt */
+.cnm-receipt {
+  font-family: "Courier New", Courier, monospace;
+  background: #ffffff;
+  color: #211a17;
+  border: 1px dashed #c7b5a1;
+  border-radius: 12px;
+  padding: 1.35rem;
+}
+
+@media (max-width: 575.98px) {
+  .cnm-dialog,
+  .cnm-dialog--wide {
+    max-width: 100%;
+  }
+  .cnm-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .cnm-receipt,
+  .cnm-receipt * {
+    visibility: visible;
+  }
+  .cnm-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+  }
+}
