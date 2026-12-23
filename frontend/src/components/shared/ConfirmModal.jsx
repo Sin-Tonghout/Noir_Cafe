@@ -1,51 +1,47 @@
 import Modal from "./Modal";
-import Button from "./Button";
-import { AlertTriangleIcon } from "./Icons";
 
 export default function ConfirmModal({
-  isOpen,
-  onClose,
-  onConfirm,
+  open,
   title = "Confirm Action",
-  message = "Are you sure you want to proceed?",
+  message = "Are you sure you want to continue?",
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
-  variant = "danger",
+  variant = "primary",
   loading = false,
+  onConfirm,
+  onCancel,
 }) {
+  const confirmClass =
+    variant === "danger" ? "cn-btn cn-btn-danger" : "cn-btn cn-btn-primary";
+
   return (
     <Modal
-      isOpen={isOpen}
-      onClose={loading ? undefined : onClose}
-      closeOnBackdrop={!loading}
+      open={open}
       title={title}
       size="sm"
+      onClose={loading ? undefined : onCancel}
       footer={
         <>
-          <Button variant="outline" onClick={onClose} disabled={loading}>
+          <button
+            type="button"
+            className="cn-btn cn-btn-ghost"
+            onClick={onCancel}
+            disabled={loading}
+          >
             {cancelLabel}
-          </Button>
-          <Button variant={variant} onClick={onConfirm} loading={loading}>
-            {confirmLabel}
-          </Button>
+          </button>
+          <button
+            type="button"
+            className={confirmClass}
+            onClick={onConfirm}
+            disabled={loading}
+          >
+            {loading ? "Please wait..." : confirmLabel}
+          </button>
         </>
       }
     >
-      <div className="d-flex align-items-start gap-3">
-        <div
-          className="cn-feature-icon mb-0 flex-shrink-0"
-          style={
-            variant === "danger"
-              ? { backgroundColor: "var(--cn-danger-bg)", color: "var(--cn-danger)" }
-              : undefined
-          }
-        >
-          <AlertTriangleIcon size={20} />
-        </div>
-        <p className="mb-0" style={{ fontSize: "0.92rem", lineHeight: 1.6 }}>
-          {message}
-        </p>
-      </div>
+      <p className="mb-0 cn-muted">{message}</p>
     </Modal>
   );
 }
