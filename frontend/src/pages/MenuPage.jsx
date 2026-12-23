@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import CustomerLayout from "../components/customer/CustomerLayout";
 import SearchInput from "../components/shared/SearchInput";
 import EmptyState from "../components/shared/EmptyState";
 import LoadingSpinner from "../components/shared/LoadingSpinner";
+import Modal from "../components/shared/Modal";
 import { CoffeeIcon } from "../components/shared/Icons";
 import { api } from "../api/client";
 import { useCart } from "../context/CartContext";
@@ -37,7 +38,11 @@ export default function MenuPage() {
   const [selectedCat, setSelectedCat] = useState(searchParams.get("category") || "ALL");
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("featured");
+  const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [brokenImages, setBrokenImages] = useState({});
+
+  const [activeProduct, setActiveProduct] = useState(null);
+  const [modalQty, setModalQty] = useState(1);
 
   useEffect(() => {
     let cancelled = false;
@@ -77,6 +82,7 @@ export default function MenuPage() {
     handleSelectCategory("ALL");
     setSearch("");
     setSortBy("featured");
+    setOnlyAvailable(false);
   };
 
   const filteredProducts = useMemo(() => {
@@ -85,6 +91,7 @@ export default function MenuPage() {
       const catMatch =
         selectedCat === "ALL" || String(p.categoryId) === String(selectedCat);
       if (!catMatch) return false;
+      if (onlyAvailable && p.available === false) return false;
       if (!q) return true;
       const hay = `${p.name || ""} ${p.description || ""} ${p.categoryName || ""}`.toLowerCase();
       return hay.includes(q);
@@ -105,15 +112,29 @@ export default function MenuPage() {
       });
     }
     return sorted;
-  }, [products, selectedCat, search, sortBy]);
+  }, [products, selectedCat, search, sortBy, onlyAvailable]);
 
-  const handleAdd = (product) => {
+  const handleAdd = (product, qty = 1) => {
     if (product.available === false) return;
-    addItem(product, 1);
-    toast.success(`${product.name} added to your cart.`, "Added to Cart");
+    addItem(product, qty);
+    toast.success(`${qty} × ${product.name} added to your cart.`, "Added to Cart");
   };
 
-  const hasActiveFilters = selectedCat !== "ALL" || Boolean(search.trim()) || sortBy !== "featured";
+  const openDetails = (product) => {
+    setActiveProduct(product);
+    setModalQty(1);
+  };
+
+  const closeDetails = () => {
+    setActiveProduct(null);
+    setModalQty(1);
+  };
+
+  const hasActiveFilters =
+    selectedCat !== "ALL" ||
+    Boolean(search.trim()) ||
+    sortBy !== "featured" ||
+    onlyAvailable;
 
   return (
     <CustomerLayout>
@@ -170,6 +191,15 @@ export default function MenuPage() {
                 <option value="price-desc">Price: High to Low</option>
                 <option value="name-asc">Name: A to Z</option>
               </select>
+              <label className="cn-switch mb-0 text-nowrap">
+                <input
+                  type="checkbox"
+                  checked={onlyAvailable}
+                  onChange={(e) => setOnlyAvailable(e.target.checked)}
+                />
+                <span className="cn-switch-track" />
+                <span>In stock only</span>
+              </label>
             </div>
           </div>
 
@@ -192,7 +222,7 @@ export default function MenuPage() {
             <EmptyState
               icon={<CoffeeIcon size={24} />}
               title="No drinks match your search"
-              description="Try another category or clear your search term to view the full menu."
+              description="Try another category or clear your filters to view the full menu."
               action={
                 hasActiveFilters ? (
                   <button
@@ -229,10 +259,12 @@ export default function MenuPage() {
                   const showImg = isUsableImage(product.imageUrl) && !brokenImages[product.id];
                   return (
                     <article key={product.id} className="cn-product-card">
-                      <Link
-                        to={`/products/${product.id}`}
-                        className="cn-product-media"
+                      <button
+                        type="button"
+                        onClick={() => openDetails(product)}
+                        className="cn-product-media border-0 p-0 w-100 text-start bg-transparent"
                         aria-label={`View details for ${product.name}`}
+                        style={{ cursor: "pointer" }}
                       >
                         {showImg ? (
                           <img
@@ -253,18 +285,29 @@ export default function MenuPage() {
                             </span>
                           </div>
                         )}
-                      </Link>
+                      </button>
 
                       <div className="cn-product-body">
-                        <span className="cn-product-cat">
-                          {product.categoryName || "Coffee"}
-                        </span>
-                        <Link
-                          to={`/products/${product.id}`}
-                          style={{ textDecoration: "none" }}
+                        <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
+                          <span className="cn-product-cat mb-0">
+                            {product.categoryName || "Coffee"}
+                          </span>
+                          <span
+                            className={`cn-badge ${
+                              isAvailable ? "cn-badge-available" : "cn-badge-unavailable"
+                            }`}
+                          >
+                            {isAvailable ? "Available" : "Sold Out"}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => openDetails(product)}
+                          className="border-0 p-0 bg-transparent text-start"
+                          style={{ cursor: "pointer" }}
                         >
                           <h2 className="cn-product-name">{product.name}</h2>
-                        </Link>
+                        </button>
                         <p className="cn-product-desc">
                           {product.description || "Freshly brewed to order at Caf\u00e9 Noir."}
                         </p>
@@ -273,17 +316,18 @@ export default function MenuPage() {
                             ${Number(product.price).toFixed(2)}
                           </span>
                           <div className="d-flex align-items-center gap-2">
-                            <Link
-                              to={`/products/${product.id}`}
+                            <button
+                              type="button"
                               className="cn-btn cn-btn-outline cn-btn-sm"
+                              onClick={() => openDetails(product)}
                             >
                               Details
-                            </Link>
+                            </button>
                             <button
                               type="button"
                               className="cn-btn cn-btn-primary cn-btn-sm"
                               disabled={!isAvailable}
-                              onClick={() => handleAdd(product)}
+                              onClick={() => handleAdd(product, 1)}
                             >
                               Add
                             </button>
@@ -298,6 +342,115 @@ export default function MenuPage() {
           )}
         </div>
       </section>
+
+      <Modal
+        open={Boolean(activeProduct)}
+        onClose={closeDetails}
+        title={activeProduct?.name || "Drink Details"}
+        size="md"
+      >
+        {activeProduct && (
+          <div className="row g-4 align-items-center">
+            <div className="col-sm-5">
+              {isUsableImage(activeProduct.imageUrl) && !brokenImages[activeProduct.id] ? (
+                <img
+                  src={activeProduct.imageUrl}
+                  alt={activeProduct.name}
+                  style={{
+                    width: "100%",
+                    aspectRatio: "1 / 1",
+                    objectFit: "cover",
+                    borderRadius: "var(--cn-radius-md)",
+                  }}
+                />
+              ) : (
+                <div
+                  className="cn-product-fallback"
+                  style={{
+                    width: "100%",
+                    aspectRatio: "1 / 1",
+                    borderRadius: "var(--cn-radius-md)",
+                  }}
+                >
+                  <span className="cn-product-fallback-mark">
+                    {getInitials(activeProduct.name)}
+                  </span>
+                  <span className="cn-product-fallback-label">
+                    {activeProduct.categoryName || "Coffee"}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div className="col-sm-7">
+              <div className="d-flex align-items-center gap-2 mb-2">
+                <span className="cn-product-cat mb-0">
+                  {activeProduct.categoryName || "Coffee"}
+                </span>
+                <span
+                  className={`cn-badge ${
+                    activeProduct.available !== false
+                      ? "cn-badge-available"
+                      : "cn-badge-unavailable"
+                  }`}
+                >
+                  {activeProduct.available !== false ? "Available" : "Sold Out"}
+                </span>
+              </div>
+
+              <div
+                className="fs-4 fw-bold mb-2 cn-tabular"
+                style={{ color: "var(--cn-coffee)" }}
+              >
+                ${Number(activeProduct.price).toFixed(2)}
+              </div>
+
+              <p className="cn-muted small mb-4">
+                {activeProduct.description || "Freshly brewed to order at Caf\u00e9 Noir."}
+              </p>
+
+              <div className="d-flex flex-wrap align-items-center gap-3 mb-3">
+                <div className="d-inline-flex align-items-center border rounded-pill overflow-hidden">
+                  <button
+                    type="button"
+                    className="cn-btn cn-btn-ghost cn-btn-sm rounded-0 px-3"
+                    onClick={() => setModalQty((q) => Math.max(1, q - 1))}
+                    aria-label="Decrease quantity"
+                  >
+                    −
+                  </button>
+                  <span className="px-2 fw-semibold cn-tabular">{modalQty}</span>
+                  <button
+                    type="button"
+                    className="cn-btn cn-btn-ghost cn-btn-sm rounded-0 px-3"
+                    onClick={() => setModalQty((q) => Math.min(50, q + 1))}
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="cn-btn cn-btn-primary"
+                  disabled={activeProduct.available === false}
+                  onClick={() => {
+                    handleAdd(activeProduct, modalQty);
+                    closeDetails();
+                  }}
+                >
+                  Add to Cart · $
+                  {(Number(activeProduct.price) * modalQty).toFixed(2)}
+                </button>
+              </div>
+
+              <p className="small cn-muted mb-0">
+                Counter pickup · Pay with cash when you collect your order.
+              </p>
+            </div>
+          </div>
+        )}
+      </Modal>
     </CustomerLayout>
   );
 }

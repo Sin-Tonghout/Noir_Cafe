@@ -24,21 +24,21 @@ export default function CustomerFooter() {
               <a
                 href="#contact"
                 className="cn-social-btn"
-                aria-label={"Caf\u00e9 Noir on Instagram"}
+                aria-label="Café Noir on Instagram"
               >
                 <InstagramIcon size={15} />
               </a>
               <a
                 href="#contact"
                 className="cn-social-btn"
-                aria-label={"Caf\u00e9 Noir on Facebook"}
+                aria-label="Café Noir on Facebook"
               >
                 <FacebookIcon size={15} />
               </a>
               <a
                 href="#contact"
                 className="cn-social-btn"
-                aria-label={"Caf\u00e9 Noir Website"}
+                aria-label="Café Noir Website"
               >
                 <GlobeIcon size={15} />
               </a>
@@ -54,8 +54,13 @@ export default function CustomerFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/#about" className="cn-footer-link">
+                <Link to="/about" className="cn-footer-link">
                   Our Story
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="cn-footer-link">
+                  Contact Us
                 </Link>
               </li>
               <li>

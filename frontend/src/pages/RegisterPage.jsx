@@ -163,10 +163,15 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="text-center cn-muted mt-4 mb-0">
+          <p className="text-center cn-muted mt-4 mb-2">
             Already have an account?{" "}
             <Link to="/login" className="fw-semibold" style={{ color: "var(--cn-coffee)" }}>
               Sign in
+            </Link>
+          </p>
+          <p className="text-center mb-0">
+            <Link to="/menu" className="small cn-muted text-decoration-none">
+              ← Continue browsing menu
             </Link>
           </p>
         </div>

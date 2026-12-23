@@ -1,11 +1,13 @@
+import AnnouncementBar from "./AnnouncementBar";
 import CustomerNavbar from "./CustomerNavbar";
 import CustomerFooter from "./CustomerFooter";
 
 export default function CustomerLayout({ children }) {
   return (
-    <div className="cn-customer-shell">
+    <div className="d-flex flex-column min-vh-100">
+      <AnnouncementBar />
       <CustomerNavbar />
-      <main className="cn-customer-main">{children}</main>
+      <main className="flex-grow-1">{children}</main>
       <CustomerFooter />
     </div>
   );
