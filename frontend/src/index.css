@@ -1299,3 +1299,36 @@ textarea {
     width: calc(100vw - 1.5rem);
   }
 }
+/* Larger Admin Topbar & Fonts */
+.cn-admin-topbar,
+.cn-admin-header {
+  min-height: 84px;
+  padding: 1.35rem 2rem !important;
+}
+
+.cn-admin-topbar h1,
+.cn-admin-header h1,
+.cn-admin-topbar .h4,
+.cn-admin-header .h4,
+.cn-admin-header-title {
+  font-size: 1.65rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+
+.cn-admin-topbar p,
+.cn-admin-header p,
+.cn-admin-topbar .small,
+.cn-admin-header .small,
+.cn-admin-header-subtitle {
+  font-size: 0.98rem !important;
+  margin-top: 0.2rem !important;
+}
+
+.cn-admin-topbar .btn,
+.cn-admin-header .btn,
+.cn-admin-topbar .cn-btn,
+.cn-admin-header .cn-btn {
+  font-size: 0.95rem !important;
+  padding: 0.55rem 1.2rem !important;
+}
